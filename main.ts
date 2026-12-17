@@ -4,9 +4,9 @@
 // Signal: z-score of the latest close against its 24-bar mean, scaled by the
 // 24-bar stdev of hourly returns. A symbol whose close sits three stdevs below
 // its mean and has stopped falling (the bar closed up) is bought at the next
-// open with 23% of equity, up to four open positions. A position leaves on a
+// open with 25% of equity, up to four open positions. A position leaves on a
 // +5% take profit, a -5% stop loss, or when the z-score has reverted to +1.
-// A sold symbol cools down for six bars so a falling knife is not re-bought.
+// A sold symbol cools down for four bars so a falling knife is not re-bought.
 // Near the end of the window a small safety net tops the fill count up to the
 // competition's minimum with tiny 3% round trips when the signals fell short.
 
@@ -17,7 +17,7 @@ const Z_THR = -3.0;
 const Z_EXIT = 1.0;
 const TP = 0.05;
 const SL = 0.05;
-const COOLDOWN = 6;
+const COOLDOWN = 4;
 const MAX_POS = 4;
 const MAX_MICRO = 4;
 const MIN_FILLS = 10;
@@ -25,7 +25,7 @@ const SAFE_OFFSET = 45;
 const MICRO_PCT = 3n;
 const BUY_SLIP = 500;
 const SELL_SLIP = 10_000;
-const WEIGHT_PCT = 23n;
+const WEIGHT_PCT = 25n;
 
 const closes = new Map<string, number[]>();
 const coolUntil = new Map<string, number>();

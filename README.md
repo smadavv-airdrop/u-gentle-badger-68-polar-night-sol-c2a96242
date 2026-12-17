@@ -16,8 +16,8 @@ z-score: how far the latest close sits from its 24-bar mean, scaled by the
 
 - **Entry** — a symbol whose z-score is at or below -3.0 and whose latest bar
   closed above the one before it (the dip has turned) is bought at the next
-  open with 23% of equity, up to four open positions. A sold symbol cools
-  down for six bars.
+  open with 25% of equity, up to four open positions. A sold symbol cools
+  down for four bars.
 - **Exit** — take profit at +5%, stop loss at -5%, or a reversion of the
   z-score to +1.0.
 - **Safety net** — from bar 45 of the window, if the fill count is still
